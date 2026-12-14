@@ -1,0 +1,54 @@
+.album-progress {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px;
+  margin-top: 18px; padding: 18px 22px; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(110deg, #1a2b49,#101b30 60%,#231f3c);
+}
+.album-progress > div { --tone: #80dafa }
+.album-progress > div:nth-child(2) { --tone: var(--gold) }
+.album-progress > div:last-child { --tone: #ff98bb }
+.album-progress span { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #d8e2f6; margin-bottom: 10px }
+.album-progress b { margin-left: auto; color: var(--tone); font-size: 19px; font-variant-numeric: tabular-nums }
+.album-progress small { color: var(--muted); font-size: 13px; font-weight: normal }
+.album-progress svg { color: var(--tone) }
+.album .toolbar { margin: 22px 0 8px }
+.album-hint { margin-bottom: 18px; font-size: 13px }
+.album .grid { row-gap: 26px; align-items: start }
+.tile.missing .face { filter: grayscale(1) brightness(.36); border: 1px dashed #c7dbff; transition: filter .25s }
+.tile.missing:hover .face, .tile.missing:focus-visible .face { filter: grayscale(.5) brightness(.78) }
+.tile.missing small { color: var(--muted) }
+.wish-pin { position: absolute; top: 5px; right: 5px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; color: #ff94b8; background: #271630ed; box-shadow: 0 3px 8px #07081980 }
+.detail .wish-toggle { margin: 12px 0; height: 38px; font-size: 14px; padding: 0 14px }
+.detail .wish-toggle[aria-pressed=true] { color: #ffa1bf; border-color: #ff94b85c; background: #fa619419 }
+.wish-hit { color: #ffaaca; font-weight: 600; animation: wish-arrival .48s ease-out }
+@keyframes wish-arrival {
+  from { opacity: 0; transform: translateY(8px); text-shadow: 0 0 18px #ffaaca }
+  to { opacity: 1; transform: translateY(0) }
+}
+.popup:has(.backup) { width: min(540px,94%) }
+.backup { padding: clamp(20px, 4vw, 32px); background: radial-gradient(ellipse at 95% 0,#1f355b,transparent 64%),#111d32 }
+.backup h2, .backup p, .backup .actions { margin-top: 14px }
+.backup .restore { margin-top: 18px; border-top: 1px solid var(--line) }
+.backup .restore p { color: #dce7fc }
+.backup .actions { gap: 10px }
+@media (max-width: 900px) {
+  .album .scope { width: 100% }
+  .album .scope button { padding-inline: 3px; flex: 1 }
+}
+@media (max-width: 780px) {
+  .detail .wish-toggle { margin: 10px auto }
+  .album-progress { gap: 12px; padding: 14px 16px }
+  .album-progress span { font-size: 13px; flex-wrap: wrap; gap: 4px }
+  .album-progress b { font-size: 16px }
+}
+@media (max-width: 620px) {
+  .album-progress { grid-template-columns: 1fr }
+  .album-progress span { margin-bottom: 5px }
+  .album .scope button { font-size: clamp(11px, 3.25vw, 14px); padding-inline: 1px; white-space: nowrap }
+  .album .toolbar select { max-width: 44%; padding-inline: 8px }
+  .album .toolbar label { padding-inline: 10px }
+  .album .toolbar input { font-size: 13px }
+  .collection-head .replay { font-size: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wish-hit { animation: none }
+}

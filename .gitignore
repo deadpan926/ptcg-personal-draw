@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-pages/
+dist-personal/
+.codegraph/
+ptcg_chs_infos.json
+*.tsbuildinfo
+.env*
+CSV10.5C-*包-*.json
+demo-*包-*.json
+*.log
+local-data/
+img/

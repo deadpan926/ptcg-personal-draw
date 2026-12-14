@@ -1,0 +1,25 @@
+{
+  "projectName": "ptcg-draw",
+  "commands": [
+    {
+      "id": 1,
+      "command": "git sparse-checkout set img/534",
+      "timestamp": "2026/12/14 16:54:44"
+    },
+    {
+      "id": 2,
+      "command": "git init",
+      "timestamp": "2026/12/14 16:54:50"
+    },
+    {
+      "id": 3,
+      "command": "git remote add origin https://github.com/deadpan926/ptcg-personal-draw.git",
+      "timestamp": "2026/12/14 16:55:09"
+    },
+    {
+      "id": 4,
+      "command": "git branch -M main",
+      "timestamp": "2026/12/14 16:55:17"
+    }
+  ]
+}
